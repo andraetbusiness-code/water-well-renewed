@@ -1,0 +1,33 @@
+name: Page check
+
+# Builds the site and runs scripts/page-check.mjs on every pull request and
+# every night. Report only for now: today's live site still has known FAILs
+# (the "free" water test wording), so this does not block merges yet. Switch
+# the last step to --strict once main is clean.
+on:
+  pull_request:
+  schedule:
+    - cron: "17 10 * * *" # 2:17 AM Pacific (10:17 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npx vitest run src/test/page-check.test.ts
+      - run: node scripts/page-check.mjs --out page-check-report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: page-check-report
+          path: page-check-report.md
