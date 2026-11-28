@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
+    "page-check": "node scripts/page-check.mjs",
     "test:watch": "vitest"
   },
   "dependencies": {
