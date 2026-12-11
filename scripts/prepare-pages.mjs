@@ -27,6 +27,7 @@ const publicRoutes = [
   "blog",
   "about",
   "free-water-test",
+  "schedule",
   "careers",
   "careers/customer-engagement-representative",
   "careers/water-testing-specialist",
