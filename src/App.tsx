@@ -28,6 +28,7 @@ import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import About from "./pages/About";
 import FreeWaterTest from "./pages/FreeWaterTest";
+import Schedule from "./pages/Schedule";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 
@@ -115,6 +116,7 @@ const App = () => (
               <Route path="/service-areas/:citySlug" element={<CityPage />} />
               <Route path="/about" element={<About />} />
               <Route path="/free-water-test" element={<FreeWaterTest />} />
+              <Route path="/schedule" element={<Schedule />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
               <Route path="/demo/hygia-plus" element={<Suspense fallback={null}><HygiaPlusDemo /></Suspense>} />
